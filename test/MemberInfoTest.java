@@ -9,8 +9,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 class MemberInfoTest {
@@ -43,6 +41,21 @@ class MemberInfoTest {
     }
 
     @Test
+    void membershipStatusTest() throws IOException {
+        members.add(new Person("Fredrik Berggren", "Skolgränd 8, 16819 Norrköping","fredde@fakemail.se","851020-6728","2019-12-30","2021-12-30", "Platina"));
+        String outputFile = "MembershipTestFile.txt";
+        Files.deleteIfExists(Paths.get(outputFile));
+        memberInfo.membershipStatus(members, "Fredrik Berggren", outputFile);
+
+        Assertions.assertNotNull(outputFile);
+        String content = Files.readString(Paths.get(outputFile));
+        Assertions.assertTrue(content.contains("Fredrik Berggren"));
+        Assertions.assertTrue(content.contains("Platina"));
+        Assertions.assertTrue(content.contains("NOT ACTIVE"));
+
+    }
+
+    @Test
     void hasTrainedTest() throws IOException {
 
         members.add(new Person("Fredrik Berggren", "Skolgränd 8, 16819 Norrköping","fredde@fakemail.se","851020-6728","2019-12-30","2021-12-30", "Platina"));
@@ -54,24 +67,6 @@ class MemberInfoTest {
         String content = Files.readString(Paths.get(outputFile));
         Assertions.assertTrue(content.contains("Fredrik Berggren"));
         Assertions.assertTrue(content.contains("2019-12-30"));
-
-    }
-
-    @Test
-    void membershipStatusTest() throws IOException {
-        members.add(new Person("Fredrik Berggren", "Skolgränd 8, 16819 Norrköping","fredde@fakemail.se","851020-6728","2019-12-30","2021-12-30", "Platina"));
-        String outputFile = "Testfile.txt";
-        Files.deleteIfExists(Paths.get(outputFile));
-        memberInfo.membershipStatus(members, "Fredrik Berggren", outputFile);
-
-        Assertions.assertNotNull(outputFile);
-        String content = Files.readString(Paths.get(outputFile));
-        Assertions.assertTrue(content.contains("Fredrik Berggren"));
-        Assertions.assertTrue(content.contains("Platina"));
-        Assertions.assertTrue(content.contains("NOT ACTIVE"));
-
-
-
 
     }
 }

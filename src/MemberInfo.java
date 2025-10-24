@@ -41,7 +41,7 @@ public class MemberInfo {
 
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Error reading file: " + e.getMessage());
         }
         return members;
     }
@@ -84,7 +84,7 @@ public class MemberInfo {
                 pw.println("Error: membership status not found. The given user " + nameOrBirthdate + ",is not an active member!");
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Error writing to output file!" + e.getMessage());
         }
     }
 
@@ -96,18 +96,18 @@ public class MemberInfo {
             return;
         }
 
-        for (Person person : memberList) {
 
-            if (person.getName().trim().equals(name.trim())) {
-                try (PrintWriter pw = new PrintWriter(new FileWriter(outputFileName, true))) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(outputFileName, true))) {
+            for (Person person : memberList) {
 
+                if (person.getName().trim().equals(name.trim())) {
                     DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss");
                     pw.println(person.getName() + " Date of membership: " + person.getMembershipDate() + " Date trained: " + dtf.format(LocalDateTime.now()));
 
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
                 }
             }
+        } catch (IOException e) {
+            System.out.println("Error writing to output file!" + e.getMessage());
         }
     }
 }
