@@ -38,7 +38,6 @@ public class MemberInfo {
 
                 members.add(new Person(name, address, email, birthDate, membershipDate, lastPayed, membershipType));
 
-
             }
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
@@ -46,13 +45,13 @@ public class MemberInfo {
         return members;
     }
 
-
     public void membershipStatus(List<Person> memberList, String nameOrBirthdate, String outputFileName) {
 
         if (memberList == null || memberList.isEmpty()) {
             System.out.println("Member list is empty");
             return;
         }
+
         try (PrintWriter pw = new PrintWriter(new FileWriter(outputFileName, true))) {
 
             boolean personWasFound = false;
@@ -61,7 +60,7 @@ public class MemberInfo {
 
                     personWasFound = true;
 
-                    String[] split = person.getMembershipDate().split("-");
+                    String[] split = person.getLastPayed().split("-");
                     int year = Integer.parseInt(split[0]);
                     int month = Integer.parseInt(split[1]);
                     int day = Integer.parseInt(split[2]);
@@ -77,7 +76,6 @@ public class MemberInfo {
                     } else if (daysBetween > 365) {
                         pw.println(person.getName() + " Membership status: NOT ACTIVE. " + person.getMembershipType() + " membership level");
                     }
-
                 }
             }
             if (!personWasFound) {
@@ -96,13 +94,12 @@ public class MemberInfo {
             return;
         }
 
-
         try (PrintWriter pw = new PrintWriter(new FileWriter(outputFileName, true))) {
             for (Person person : memberList) {
 
                 if (person.getName().trim().equals(name.trim())) {
-                    DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss");
-                    pw.println(person.getName() + " Date of membership: " + person.getMembershipDate() + " Date trained: " + dtf.format(LocalDateTime.now()));
+                    DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+                    pw.println(person.getName() + " Social security number: " + person.getBirthDate() + " Date trained: " + dtf.format(LocalDateTime.now()));
 
                 }
             }

@@ -42,6 +42,7 @@ class MemberInfoTest {
 
     @Test
     void membershipStatusTest() throws IOException {
+
         members.add(new Person("Fredrik Berggren", "Skolgränd 8, 16819 Norrköping","fredde@fakemail.se","851020-6728","2019-12-30","2021-12-30", "Platina"));
         String outputFile = "MembershipTestFile.txt";
         Files.deleteIfExists(Paths.get(outputFile));
@@ -59,14 +60,14 @@ class MemberInfoTest {
     void hasTrainedTest() throws IOException {
 
         members.add(new Person("Fredrik Berggren", "Skolgränd 8, 16819 Norrköping","fredde@fakemail.se","851020-6728","2019-12-30","2021-12-30", "Platina"));
-        String outputFile = "Testfile.txt";
+        String outputFile = "HasTrainedTestfile.txt";
         Files.deleteIfExists(Paths.get(outputFile));
         memberInfo.hasTrained(members, "Fredrik Berggren", outputFile);
 
         Assertions.assertNotNull(outputFile);
         String content = Files.readString(Paths.get(outputFile));
         Assertions.assertTrue(content.contains("Fredrik Berggren"));
-        Assertions.assertTrue(content.contains("2019-12-30"));
+        Assertions.assertTrue(content.contains("851020-6728"));
 
     }
 }
