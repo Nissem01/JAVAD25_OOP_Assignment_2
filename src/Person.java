@@ -5,16 +5,16 @@ public class Person {
     private String email;
     private String birthDate;
     private String membershipDate;
-    private String lastPayed;
+    private String lastPaid;
     private String membershipType;
 
-    public Person(String name, String address, String email, String birthDate, String membershipDate, String lastPayed, String membershipType) {
+    public Person(String name, String address, String email, String birthDate, String membershipDate, String lastPaid, String membershipType) {
         this.name = name;
         this.address = address;
         this.email = email;
         this.birthDate = birthDate;
         this.membershipDate = membershipDate;
-        this.lastPayed = lastPayed;
+        this.lastPaid = lastPaid;
         this.membershipType = membershipType;
     }
 
@@ -50,12 +50,12 @@ public class Person {
         this.birthDate = birthDate;
     }
 
-    public String getLastPayed() {
-        return lastPayed;
+    public String getLastPaid() {
+        return lastPaid;
     }
 
-    public void setLastPayed(String lastPayed) {
-        this.lastPayed = lastPayed;
+    public void setLastPaid(String lastPaid) {
+        this.lastPaid = lastPaid;
     }
 
     public String getMembershipType() {

@@ -32,11 +32,11 @@ public class MemberInfo {
                 String address = split[1];
                 String email = split[2];
                 String birthDate = split[3];
-                String lastPayed = split[4];
-                String membershipDate = split[5];
+                String membershipDate = split[4];
+                String lastPaid = split[5];
                 String membershipType = split[6];
 
-                members.add(new Person(name, address, email, birthDate, membershipDate, lastPayed, membershipType));
+                members.add(new Person(name, address, email, birthDate, membershipDate, lastPaid, membershipType));
 
             }
         } catch (IOException e) {
@@ -60,12 +60,7 @@ public class MemberInfo {
 
                     personWasFound = true;
 
-                    String[] split = person.getLastPayed().split("-");
-                    int year = Integer.parseInt(split[0]);
-                    int month = Integer.parseInt(split[1]);
-                    int day = Integer.parseInt(split[2]);
-
-                    LocalDate startDate = LocalDate.of(year, month, day);
+                    LocalDate startDate = LocalDate.parse(person.getLastPaid());
                     LocalDate currentDate = LocalDate.now();
 
                     long daysBetween = ChronoUnit.DAYS.between(startDate, currentDate);
@@ -73,7 +68,7 @@ public class MemberInfo {
                     if (daysBetween <= 365) {
                         pw.println(person.getName() + " Membership status: ACTIVE. " + person.getMembershipType() + " membership level");
 
-                    } else if (daysBetween > 365) {
+                    } else {
                         pw.println(person.getName() + " Membership status: NOT ACTIVE. " + person.getMembershipType() + " membership level");
                     }
                 }
